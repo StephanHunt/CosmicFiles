@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-label="CosmicFiles — Windows File Manager Home UI">
+  <!-- Outer Sharp Window Frame -->
+  <rect x="0.5" y="0.5" width="1199" height="709" fill="#191919" stroke="#303030" stroke-width="1" />
+
+  <!-- Top Tab Strip -->
+  <rect x="1" y="1" width="1198" height="39" fill="#171717" />
+  <line x1="1" y1="40" x2="1199" y2="40" stroke="#262626" stroke-width="1" />
+
+  <!-- Sidebar Toggle Icon (Top-Left) -->
+  <rect x="15" y="13" width="15" height="14" fill="none" stroke="#9A9A9A" stroke-width="1.3" />
+  <line x1="20" y1="13" x2="20" y2="27" stroke="#9A9A9A" stroke-width="1.2" />
+
+  <!-- Active Tab: Home (Sharp Rectangle) -->
+  <rect x="44" y="6" width="198" height="34" fill="#242424" stroke="#333333" stroke-width="1" />
+  <line x1="45" y1="40" x2="241" y2="40" stroke="#242424" stroke-width="2" />
+  <!-- Tab Home Icon -->
+  <path d="M 56 21 L 62 15.5 L 68 21 V 28 H 64 V 23.5 H 60 V 28 H 56 Z" fill="none" stroke="#4FA3E3" stroke-width="1.4" stroke-linejoin="miter" />
+  <text x="76" y="26" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500" fill="#F0F0F0">Home</text>
+  <path d="M 224 19 L 231 26 M 231 19 L 224 26" stroke="#9A9A9A" stroke-width="1.3" />
+
+  <!-- New Tab '+' -->
+  <path d="M 259 18 V 27 M 254.5 22.5 H 263.5" stroke="#B0B0B0" stroke-width="1.4" />
+
+  <!-- Window Controls (Top-Right) -->
+  <line x1="1108" y1="20" x2="1119" y2="20" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="1141" y="15" width="10" height="10" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <path d="M 1173 15 L 1183 25 M 1183 15 L 1173 25" stroke="#B5B5B5" stroke-width="1.2" />
+
+  <!-- Navigation & Address Bar Row -->
+  <rect x="1" y="40.5" width="1198" height="45.5" fill="#171717" />
+  <line x1="1" y1="86" x2="1199" y2="86" stroke="#262626" stroke-width="1" />
+
+  <!-- Back / Forward / Up / Refresh -->
+  <path d="M 29 63 H 17 M 22 58 L 17 63 L 22 68" fill="none" stroke="#D4D4D4" stroke-width="1.4" />
+  <path d="M 50 63 H 62 M 57 58 L 62 63 L 57 68" fill="none" stroke="#666666" stroke-width="1.4" />
+  <path d="M 88 69 V 57 M 83 62 L 88 57 L 93 62" fill="none" stroke="#A8A8A8" stroke-width="1.4" />
+  <path d="M 124.5 60 A 5.5 5.5 0 1 0 125 65.5" fill="none" stroke="#D4D4D4" stroke-width="1.4" />
+  <polyline points="122,57 125.5,60.5 121.5,61.5" fill="none" stroke="#D4D4D4" stroke-width="1.3" />
+
+  <!-- Address Bar (Sharp Rectangle) -->
+  <rect x="148" y="48" width="996" height="30" fill="#212121" stroke="#333333" stroke-width="1" />
+  <path d="M 161 61 L 166.5 56 L 172 61 V 67.5 H 168.5 V 63.5 H 164.5 V 67.5 H 161 Z" fill="none" stroke="#C8C8C8" stroke-width="1.3" />
+  <polyline points="184,60 187.5,63 184,66" fill="none" stroke="#8E8E8E" stroke-width="1.3" />
+  <text x="200" y="67" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" fill="#F0F0F0">Home</text>
+
+  <!-- Address Bar Right Icons -->
+  <line x1="1076" y1="55" x2="1076" y2="71" stroke="#383838" stroke-width="1" />
+  <rect x="1089" y="56" width="13" height="13" fill="none" stroke="#B5B5B5" stroke-width="1.3" />
+  <polyline points="1094,60 1097.5,62.5 1094,65" fill="none" stroke="#B5B5B5" stroke-width="1.3" />
+  <circle cx="1123" cy="61.5" r="5" fill="none" stroke="#B5B5B5" stroke-width="1.3" />
+  <line x1="1127" y1="65.5" x2="1131" y2="69.5" stroke="#B5B5B5" stroke-width="1.4" />
+
+  <!-- Layout / Filter Icon (Top-Right of toolbar) -->
+  <line x1="1161" y1="58" x2="1175" y2="58" stroke="#C0C0C0" stroke-width="1.3" />
+  <line x1="1161" y1="63" x2="1175" y2="63" stroke="#C0C0C0" stroke-width="1.3" />
+  <line x1="1161" y1="68" x2="1175" y2="68" stroke="#C0C0C0" stroke-width="1.3" />
+  <rect x="1164" y="56" width="3" height="4" fill="#171717" stroke="#C0C0C0" stroke-width="1.2" />
+  <rect x="1169" y="61" width="3" height="4" fill="#171717" stroke="#C0C0C0" stroke-width="1.2" />
+  <rect x="1165" y="66" width="3" height="4" fill="#171717" stroke="#C0C0C0" stroke-width="1.2" />
+
+  <!-- Left Sidebar -->
+  <rect x="1" y="86.5" width="225" height="622.5" fill="#171717" />
+  <line x1="226" y1="86" x2="226" y2="709" stroke="#262626" stroke-width="1" />
+
+  <!-- Sidebar Active Item: Home (Sharp Rectangle + Left Cobalt Indicator) -->
+  <rect x="8" y="94" width="210" height="34" fill="#262626" stroke="#343434" stroke-width="1" />
+  <rect x="8" y="101" width="3" height="20" fill="#4FA3E3" />
+  <path d="M 19 110 L 25 104.5 L 31 110 V 117.5 H 27 V 113 H 23 V 117.5 H 19 Z" fill="none" stroke="#4FA3E3" stroke-width="1.4" />
+  <text x="41" y="115.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#F3F3F3">Home</text>
+
+  <!-- Sidebar Group: Pinned -->
+  <text x="16" y="154" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">Pinned</text>
+  <polyline points="203,148 206.5,151.5 210,148" fill="none" stroke="#8E8E8E" stroke-width="1.2" />
+
+  <!-- Desktop -->
+  <rect x="17" y="174" width="14" height="10" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <line x1="21" y1="187" x2="27" y2="187" stroke="#4FA3E3" stroke-width="1.3" />
+  <text x="40" y="184" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Desktop</text>
+
+  <!-- Downloads -->
+  <path d="M 24 202 V 212 M 20 208 L 24 212 L 28 208 M 18 215 H 30" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <text x="40" y="213" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Downloads</text>
+
+  <!-- Documents -->
+  <polygon points="18,231 26,231 29,234 29,245 18,245" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <line x1="21" y1="237" x2="26" y2="237" stroke="#4FA3E3" stroke-width="1.1" />
+  <line x1="21" y1="241" x2="26" y2="241" stroke="#4FA3E3" stroke-width="1.1" />
+  <text x="40" y="242" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Documents</text>
+
+  <!-- Pictures -->
+  <rect x="17" y="261" width="14" height="12" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <polyline points="18,271 22,266 25.5,269.5 28,267 30,271" fill="none" stroke="#4FA3E3" stroke-width="1.2" />
+  <text x="40" y="271" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Pictures</text>
+
+  <!-- Music -->
+  <path d="M 21 301 V 291 L 29 289.5 V 299" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <rect x="18" y="299" width="3.5" height="3" fill="none" stroke="#4FA3E3" stroke-width="1.2" />
+  <rect x="26" y="297.5" width="3.5" height="3" fill="none" stroke="#4FA3E3" stroke-width="1.2" />
+  <text x="40" y="300" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Music</text>
+
+  <!-- Videos -->
+  <rect x="17" y="320" width="10" height="9" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <polygon points="27,322.5 31,320.5 31,328.5 27,326.5" fill="none" stroke="#4FA3E3" stroke-width="1.2" />
+  <text x="40" y="329" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Videos</text>
+
+  <!-- Sidebar Group: Drives -->
+  <text x="16" y="362" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">Drives</text>
+  <polyline points="203,356 206.5,359.5 210,356" fill="none" stroke="#8E8E8E" stroke-width="1.2" />
+
+  <!-- Drive C: -->
+  <rect x="17" y="381" width="14" height="8" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="27" y="384" width="2" height="2" fill="#B5B5B5" />
+  <text x="40" y="389" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Local Disk (C:)</text>
+  <rect x="17" y="396" width="192" height="3.5" fill="#2A2A2A" />
+  <rect x="17" y="396" width="123" height="3.5" fill="#4FA3E3" />
+
+  <!-- Drive E: -->
+  <rect x="17" y="416" width="14" height="8" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="27" y="419" width="2" height="2" fill="#B5B5B5" />
+  <text x="40" y="424" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">New Disk (E:)</text>
+  <rect x="17" y="431" width="192" height="3.5" fill="#2A2A2A" />
+  <rect x="17" y="431" width="50" height="3.5" fill="#4FA3E3" />
+
+  <!-- Sidebar Group: Cloud and Linux -->
+  <text x="16" y="464" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">Cloud and Linux</text>
+  <polyline points="203,458 206.5,461.5 210,458" fill="none" stroke="#8E8E8E" stroke-width="1.2" />
+
+  <!-- OneDrive -->
+  <path d="M 19 492 H 29.5 A 3 3 0 0 0 29 486.5 A 4 4 0 0 0 21.5 485 A 3.5 3.5 0 0 0 19 492 Z" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <text x="40" y="492" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">OneDrive</text>
+
+  <!-- WSL: Ubuntu -->
+  <rect x="17" y="511" width="14" height="11" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <polyline points="20,514.5 22.5,516.5 20,518.5" fill="none" stroke="#4FA3E3" stroke-width="1.2" />
+  <line x1="24.5" y1="518.5" x2="28" y2="518.5" stroke="#4FA3E3" stroke-width="1.2" />
+  <text x="40" y="521" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">WSL: Ubuntu</text>
+
+  <!-- Sidebar Group: Network -->
+  <text x="16" y="554" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">Network</text>
+  <polyline points="203,548 206.5,551.5 210,548" fill="none" stroke="#8E8E8E" stroke-width="1.2" />
+
+  <!-- Network Item -->
+  <rect x="22" y="571" width="4" height="4" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="17" y="580" width="4" height="4" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="27" y="580" width="4" height="4" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <path d="M 24 575 V 577.5 M 19 577.5 H 29 M 19 577.5 V 580 M 29 577.5 V 580" fill="none" stroke="#B5B5B5" stroke-width="1.1" />
+  <text x="40" y="582" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Network</text>
+
+  <!-- Sidebar Bottom Fixed Items -->
+  <line x1="1" y1="628" x2="225" y2="628" stroke="#262626" stroke-width="1" />
+  <!-- Recycle Bin -->
+  <rect x="19" y="644" width="10" height="11" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <line x1="17" y1="644" x2="31" y2="644" stroke="#B5B5B5" stroke-width="1.2" />
+  <line x1="22" y1="641.5" x2="26" y2="641.5" stroke="#B5B5B5" stroke-width="1.2" />
+  <line x1="22.5" y1="647" x2="22.5" y2="652" stroke="#B5B5B5" stroke-width="1.1" />
+  <line x1="25.5" y1="647" x2="25.5" y2="652" stroke="#B5B5B5" stroke-width="1.1" />
+  <text x="40" y="654" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Recycle Bin</text>
+
+  <!-- Settings -->
+  <rect x="18" y="676" width="12" height="12" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <rect x="22" y="680" width="4" height="4" fill="none" stroke="#B5B5B5" stroke-width="1.2" />
+  <text x="40" y="687" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#E5E5E5">Settings</text>
+
+  <!-- MAIN CONTENT AREA -->
+  <!-- Section 1: Quick access -->
+  <text x="248" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#F0F0F0">Quick access</text>
+
+  <!-- Quick Access Row 1 (5 sharp cards: w=174, h=74, gap=14) -->
+  <!-- Card 1: Desktop -->
+  <g transform="translate(248, 128)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="15" width="22" height="15" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <line x1="23" y1="33" x2="31" y2="33" stroke="#4FA3E3" stroke-width="1.6" />
+    <line x1="27" y1="30" x2="27" y2="33" stroke="#4FA3E3" stroke-width="1.6" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Desktop</text>
+  </g>
+
+  <!-- Card 2: Downloads -->
+  <g transform="translate(436, 128)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <path d="M 27 14 V 28 M 21.5 22.5 L 27 28 L 32.5 22.5 M 17 32 H 37" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Downloads</text>
+  </g>
+
+  <!-- Card 3: Documents -->
+  <g transform="translate(624, 128)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <polygon points="18,14 29,14 34,19 34,33 18,33" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <line x1="22" y1="22" x2="30" y2="22" stroke="#4FA3E3" stroke-width="1.3" />
+    <line x1="22" y1="27" x2="30" y2="27" stroke="#4FA3E3" stroke-width="1.3" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Documents</text>
+  </g>
+
+  <!-- Card 4: Pictures -->
+  <g transform="translate(812, 128)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="17" y="15" width="21" height="17" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <polyline points="19,29 24,23 28.5,27 32,23.5 36,29" fill="none" stroke="#4FA3E3" stroke-width="1.4" />
+    <rect x="30" y="18.5" width="3" height="3" fill="#4FA3E3" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Pictures</text>
+  </g>
+
+  <!-- Card 5: Music -->
+  <g transform="translate(1000, 128)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <path d="M 22 29 V 16 L 34 14 V 27" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <rect x="17.5" y="27.5" width="4.5" height="4" fill="none" stroke="#4FA3E3" stroke-width="1.5" />
+    <rect x="29.5" y="25.5" width="4.5" height="4" fill="none" stroke="#4FA3E3" stroke-width="1.5" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Music</text>
+  </g>
+
+  <!-- Quick Access Row 2: Videos -->
+  <g transform="translate(248, 216)">
+    <rect x="0" y="0" width="174" height="74" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="17" y="16" width="15" height="14" fill="none" stroke="#4FA3E3" stroke-width="1.6" />
+    <polygon points="32,19.5 38,16.5 38,29.5 32,26.5" fill="none" stroke="#4FA3E3" stroke-width="1.5" />
+    <text x="16" y="57" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Videos</text>
+  </g>
+
+  <!-- Section 2: Drives -->
+  <text x="248" y="328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#F0F0F0">Drives</text>
+
+  <!-- Drive Card 1: C: (Sharp Rectangle) -->
+  <g transform="translate(248, 344)">
+    <rect x="0" y="0" width="318" height="68" fill="#222222" stroke="#333333" stroke-width="1" />
+    <!-- Disk Icon -->
+    <rect x="16" y="25" width="21" height="14" fill="none" stroke="#B5B5B5" stroke-width="1.4" />
+    <line x1="16" y1="33" x2="37" y2="33" stroke="#B5B5B5" stroke-width="1.2" />
+    <rect x="31" y="35.5" width="3" height="1.5" fill="#B5B5B5" />
+    <!-- Labels & Sharp Progress Bar -->
+    <text x="52" y="24" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#EFEFEF">Local Disk (C:)</text>
+    <rect x="52" y="32" width="196" height="5" fill="#323232" />
+    <rect x="52" y="32" width="125" height="5" fill="#4FA3E3" />
+    <text x="52" y="54" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">81.4 GB free / 223 GB</text>
+    <text x="248" y="54" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#B0B0B0">64%</text>
+    <!-- Pie Icon -->
+    <rect x="278" y="26" width="15" height="15" fill="none" stroke="#9A9A9A" stroke-width="1.2" />
+    <polyline points="285.5,26 285.5,33.5 293,33.5" fill="none" stroke="#9A9A9A" stroke-width="1.2" />
+  </g>
+
+  <!-- Drive Card 2: E: (Sharp Rectangle) -->
+  <g transform="translate(580, 344)">
+    <rect x="0" y="0" width="318" height="68" fill="#222222" stroke="#333333" stroke-width="1" />
+    <!-- Disk Icon -->
+    <rect x="16" y="25" width="21" height="14" fill="none" stroke="#B5B5B5" stroke-width="1.4" />
+    <line x1="16" y1="33" x2="37" y2="33" stroke="#B5B5B5" stroke-width="1.2" />
+    <rect x="31" y="35.5" width="3" height="1.5" fill="#B5B5B5" />
+    <!-- Labels & Sharp Progress Bar -->
+    <text x="52" y="24" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#EFEFEF">New Disk (E:)</text>
+    <rect x="52" y="32" width="196" height="5" fill="#323232" />
+    <rect x="52" y="32" width="51" height="5" fill="#4FA3E3" />
+    <text x="52" y="54" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">346 GB free / 465 GB</text>
+    <text x="248" y="54" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#B0B0B0">26%</text>
+    <!-- Pie Icon -->
+    <rect x="278" y="26" width="15" height="15" fill="none" stroke="#9A9A9A" stroke-width="1.2" />
+    <polyline points="285.5,26 285.5,33.5 293,33.5" fill="none" stroke="#9A9A9A" stroke-width="1.2" />
+  </g>
+
+  <!-- Section 3: Tags -->
+  <text x="248" y="452" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#F0F0F0">Tags</text>
+
+  <!-- Tags Row 1 (5 sharp cards: w=174, h=66, gap=14) -->
+  <g transform="translate(248, 468)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#EF4444" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Red</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <g transform="translate(436, 468)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#F59E0B" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Orange</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <g transform="translate(624, 468)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#EAB308" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Yellow</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <g transform="translate(812, 468)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#22C55E" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Green</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <g transform="translate(1000, 468)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#1A85FF" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Blue</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <!-- Tags Row 2 -->
+  <g transform="translate(248, 548)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#A855F7" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Purple</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <g transform="translate(436, 548)">
+    <rect x="0" y="0" width="174" height="66" fill="#222222" stroke="#333333" stroke-width="1" />
+    <rect x="16" y="18" width="9" height="9" fill="#8E8E8E" />
+    <text x="32" y="27" font-family="'Segoe UI', sans-serif" font-size="13" fill="#EAEAEA">Gray</text>
+    <text x="16" y="49" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#8E8E8E">0 items</text>
+  </g>
+
+  <!-- Section 4: Recent (Bottom Peek) -->
+  <text x="248" y="652" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#F0F0F0">Recent</text>
+  <text x="1156" y="652" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="12" fill="#8E8E8E">Clear</text>
+  <line x1="248" y1="666" x2="1174" y2="666" stroke="#262626" stroke-width="1" />
+  <rect x="248" y="676" width="926" height="24" fill="#1D1D1D" stroke="#2B2B2B" stroke-width="1" />
+  <rect x="262" y="684" width="12" height="9" fill="none" stroke="#4FA3E3" stroke-width="1.3" />
+  <text x="284" y="692" font-family="'Segoe UI', sans-serif" font-size="12" fill="#D4D4D4">CosmicFiles — C:\Users\PC\Projects\Files</text>
+  <text x="1158" y="692" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="11" fill="#7A7A7A">Just now</text>
+</svg>

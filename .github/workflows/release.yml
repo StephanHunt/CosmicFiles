@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-x64
+          save-if: false
+      - name: Build CosmicFiles (x64)
+        run: cargo build --release --locked -p rf-app -p rf-dialog -p rf-elevate -p rf-launcher
+      - name: Package release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/CosmicFiles.exe dist/
+          Copy-Item target/release/directlook.exe dist/
+          Copy-Item target/release/cosmicfiles_dialog.dll dist/
+          Copy-Item target/release/cosmicfiles-elevated.exe dist/
+          Copy-Item target/release/cosmicfiles-launcher.exe dist/
+          Copy-Item LICENSE dist/
+          Compress-Archive -Path dist/* -DestinationPath CosmicFiles-win-x64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cosmicfiles-win-x64
+          path: |
+            CosmicFiles-win-x64.zip
+            dist/CosmicFiles.exe

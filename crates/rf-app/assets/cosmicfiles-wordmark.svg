@@ -1,0 +1,14 @@
+<!-- CosmicFiles wordmark -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4200 1000">
+  <defs>
+    <linearGradient id="fback" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b9eff"/><stop offset="1" stop-color="#1967d2"/>
+    </linearGradient>
+    <linearGradient id="ffront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60b6ff"/><stop offset="1" stop-color="#257ce8"/>
+    </linearGradient>
+  </defs>
+  <path d="M120 120h230c34 0 64 14 88 38l32 32c24 24 54 38 88 38h302c55 0 100 45 100 100v472c0 55-45 100-100 100H120c-55 0-100-45-100-100V220c0-55 45-100 100-100z" fill="url(#fback)"/>
+  <rect x="20" y="275" width="940" height="605" rx="96" fill="url(#ffront)"/>
+  <text x="1180" y="700" font-family="Bricolage Grotesque 96pt, Bricolage Grotesque, Segoe UI" font-weight="600" font-size="520" letter-spacing="-14" fill="#f2f0ec">CosmicFiles</text>
+</svg>
