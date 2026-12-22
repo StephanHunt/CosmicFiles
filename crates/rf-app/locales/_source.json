@@ -15733,5 +15733,435 @@
         "id":  "19c6a290",
         "tr":  "Yeni modlar gelecekte burada eklenecek.",
         "en":  "New mods will be added here in the future."
+    },
+    {
+        "id":  "5561fd0b",
+        "tr":  "General",
+        "en":  "General"
+    },
+    {
+        "id":  "31018b9f",
+        "tr":  "Appearance",
+        "en":  "Appearance"
+    },
+    {
+        "id":  "8ec4824d",
+        "tr":  "Tabs",
+        "en":  "Tabs"
+    },
+    {
+        "id":  "e71d1b30",
+        "tr":  "Files",
+        "en":  "Files"
+    },
+    {
+        "id":  "4924564b",
+        "tr":  "Context menu",
+        "en":  "Context menu"
+    },
+    {
+        "id":  "901532b2",
+        "tr":  "Keyboard and mouse",
+        "en":  "Keyboard and mouse"
+    },
+    {
+        "id":  "c646a2c9",
+        "tr":  "Search",
+        "en":  "Search"
+    },
+    {
+        "id":  "6a6cd87f",
+        "tr":  "Add-ons",
+        "en":  "Add-ons"
+    },
+    {
+        "id":  "60f3de7b",
+        "tr":  "Advanced",
+        "en":  "Advanced"
+    },
+    {
+        "id":  "58e096de",
+        "tr":  "About",
+        "en":  "About"
+    },
+    {
+        "id":  "f1e1c24a",
+        "tr":  "Language and region",
+        "en":  "Language and region"
+    },
+    {
+        "id":  "94abb7a4",
+        "tr":  "The interface\u0027s language, date and size format",
+        "en":  "The interface\u0027s language, date and size format"
+    },
+    {
+        "id":  "0ae8097f",
+        "tr":  "Start",
+        "en":  "Start"
+    },
+    {
+        "id":  "324f285b",
+        "tr":  "What opens at start, starting with Windows, running in the background",
+        "en":  "What opens at start, starting with Windows, running in the background"
+    },
+    {
+        "id":  "dfb21f6e",
+        "tr":  "Operations and notifications",
+        "en":  "Operations and notifications"
+    },
+    {
+        "id":  "ae0e33f4",
+        "tr":  "Copy progress, a notification and a sound when done",
+        "en":  "Copy progress, a notification and a sound when done"
+    },
+    {
+        "id":  "40b511cc",
+        "tr":  "Back up settings",
+        "en":  "Back up settings"
+    },
+    {
+        "id":  "8ab87792",
+        "tr":  "Exporting and importing settings, the settings file",
+        "en":  "Exporting and importing settings, the settings file"
+    },
+    {
+        "id":  "94520795",
+        "tr":  "Seasonal",
+        "en":  "Seasonal"
+    },
+    {
+        "id":  "68a4093a",
+        "tr":  "Decorations for seasons like the New Year",
+        "en":  "Decorations for seasons like the New Year"
+    },
+    {
+        "id":  "4f46fcf2",
+        "tr":  "Theme and colours",
+        "en":  "Theme and colours"
+    },
+    {
+        "id":  "e509a026",
+        "tr":  "Light and dark theme, background, icon theme, font",
+        "en":  "Light and dark theme, background, icon theme, font"
+    },
+    {
+        "id":  "e78631fd",
+        "tr":  "Window",
+        "en":  "Window"
+    },
+    {
+        "id":  "34426594",
+        "tr":  "Animations, menus, the File Explorer look, status bar",
+        "en":  "Animations, menus, the File Explorer look, status bar"
+    },
+    {
+        "id":  "22904e3c",
+        "tr":  "Toolbar and address bar",
+        "en":  "Toolbar and address bar"
+    },
+    {
+        "id":  "b2b524d9",
+        "tr":  "The toolbar\u0027s buttons and their order, the address bar",
+        "en":  "The toolbar\u0027s buttons and their order, the address bar"
+    },
+    {
+        "id":  "a2e5d767",
+        "tr":  "Sidebar",
+        "en":  "Sidebar"
+    },
+    {
+        "id":  "cc074fa0",
+        "tr":  "Sections, drives, folder tree, row density",
+        "en":  "Sections, drives, folder tree, row density"
+    },
+    {
+        "id":  "52f50eae",
+        "tr":  "Home",
+        "en":  "Home"
+    },
+    {
+        "id":  "4d958e00",
+        "tr":  "The sections of Home",
+        "en":  "The sections of Home"
+    },
+    {
+        "id":  "76d551ca",
+        "tr":  "New tab, closing the last tab, how tabs look",
+        "en":  "New tab, closing the last tab, how tabs look"
+    },
+    {
+        "id":  "36dfd343",
+        "tr":  "Dual pane",
+        "en":  "Dual pane"
+    },
+    {
+        "id":  "0fa18cbc",
+        "tr":  "Two panes, their direction and what closing one does",
+        "en":  "Two panes, their direction and what closing one does"
+    },
+    {
+        "id":  "5a05d9b5",
+        "tr":  "Display",
+        "en":  "Display"
+    },
+    {
+        "id":  "bb15dba6",
+        "tr":  "Hidden items, extensions, thumbnails",
+        "en":  "Hidden items, extensions, thumbnails"
+    },
+    {
+        "id":  "dd081de6",
+        "tr":  "Layout and sorting",
+        "en":  "Layout and sorting"
+    },
+    {
+        "id":  "b7fe5a40",
+        "tr":  "Default layout, sorting, grouping, columns",
+        "en":  "Default layout, sorting, grouping, columns"
+    },
+    {
+        "id":  "3856d9b4",
+        "tr":  "Behaviour",
+        "en":  "Behaviour"
+    },
+    {
+        "id":  "d16e4bca",
+        "tr":  "Single click, typing in a folder, selecting",
+        "en":  "Single click, typing in a folder, selecting"
+    },
+    {
+        "id":  "a6baecc5",
+        "tr":  "Deleting and renaming",
+        "en":  "Deleting and renaming"
+    },
+    {
+        "id":  "6b61b5e8",
+        "tr":  "Delete confirmation, Recycle Bin, renaming",
+        "en":  "Delete confirmation, Recycle Bin, renaming"
+    },
+    {
+        "id":  "11920a29",
+        "tr":  "Copying and moving",
+        "en":  "Copying and moving"
+    },
+    {
+        "id":  "acfa018b",
+        "tr":  "Drag and drop, copy speed and verification",
+        "en":  "Drag and drop, copy speed and verification"
+    },
+    {
+        "id":  "c45c73a2",
+        "tr":  "Archives",
+        "en":  "Archives"
+    },
+    {
+        "id":  "3f63a0c2",
+        "tr":  "Opening archives, compressing and extracting",
+        "en":  "Opening archives, compressing and extracting"
+    },
+    {
+        "id":  "7214bef7",
+        "tr":  "Folder sizes",
+        "en":  "Folder sizes"
+    },
+    {
+        "id":  "dd6369f0",
+        "tr":  "Folders\u0027 total size, network drives, Everything",
+        "en":  "Folders\u0027 total size, network drives, Everything"
+    },
+    {
+        "id":  "5da00ffb",
+        "tr":  "Preview pane",
+        "en":  "Preview pane"
+    },
+    {
+        "id":  "088acc27",
+        "tr":  "Where it is and what it shows",
+        "en":  "Where it is and what it shows"
+    },
+    {
+        "id":  "76bda0c0",
+        "tr":  "Tags",
+        "en":  "Tags"
+    },
+    {
+        "id":  "a16b7cc6",
+        "tr":  "The tags\u0027 names and colours",
+        "en":  "The tags\u0027 names and colours"
+    },
+    {
+        "id":  "5c69c4bf",
+        "tr":  "Aliases",
+        "en":  "Aliases"
+    },
+    {
+        "id":  "0aa8e03f",
+        "tr":  "Short names for folders",
+        "en":  "Short names for folders"
+    },
+    {
+        "id":  "73428226",
+        "tr":  "File types",
+        "en":  "File types"
+    },
+    {
+        "id":  "38e6a59c",
+        "tr":  "Which program opens which file",
+        "en":  "Which program opens which file"
+    },
+    {
+        "id":  "10c81297",
+        "tr":  "The menu\u0027s commands and how it behaves",
+        "en":  "The menu\u0027s commands and how it behaves"
+    },
+    {
+        "id":  "f09038a0",
+        "tr":  "Shortcuts",
+        "en":  "Shortcuts"
+    },
+    {
+        "id":  "2617ab44",
+        "tr":  "Keyboard shortcuts, the command palette",
+        "en":  "Keyboard shortcuts, the command palette"
+    },
+    {
+        "id":  "154bb73a",
+        "tr":  "Scrolling and mouse",
+        "en":  "Scrolling and mouse"
+    },
+    {
+        "id":  "b0eedec4",
+        "tr":  "Smooth scrolling",
+        "en":  "Smooth scrolling"
+    },
+    {
+        "id":  "cacc9972",
+        "tr":  "CosmicMouse",
+        "en":  "CosmicMouse"
+    },
+    {
+        "id":  "ddfd08c2",
+        "tr":  "Pointer motion blur, a pointer that grows when shaken",
+        "en":  "Pointer motion blur, a pointer that grows when shaken"
+    },
+    {
+        "id":  "e0d0fb9d",
+        "tr":  "Search from anywhere: its shortcut, web search, bookmarks",
+        "en":  "Search from anywhere: its shortcut, web search, bookmarks"
+    },
+    {
+        "id":  "25f2f934",
+        "tr":  "File search and index",
+        "en":  "File search and index"
+    },
+    {
+        "id":  "1ec67c24",
+        "tr":  "Searching in folders, the fast search index",
+        "en":  "Searching in folders, the fast search index"
+    },
+    {
+        "id":  "c6b8a340",
+        "tr":  "Windows integration",
+        "en":  "Windows integration"
+    },
+    {
+        "id":  "d7e87ae3",
+        "tr":  "Default file manager, Open / Save",
+        "en":  "Default file manager, Open / Save"
+    },
+    {
+        "id":  "1625afbd",
+        "tr":  "Turning DirectLook on, its window and behaviour",
+        "en":  "Turning DirectLook on, its window and behaviour"
+    },
+    {
+        "id":  "c1679f62",
+        "tr":  "Content",
+        "en":  "Content"
+    },
+    {
+        "id":  "75fb3224",
+        "tr":  "Picture background, videos, text",
+        "en":  "Picture background, videos, text"
+    },
+    {
+        "id":  "fa3695cd",
+        "tr":  "Files to preview",
+        "en":  "Files to preview"
+    },
+    {
+        "id":  "2dfee0c2",
+        "tr":  "Which files are previewed",
+        "en":  "Which files are previewed"
+    },
+    {
+        "id":  "569e6492",
+        "tr":  "Mods (coming soon) and themes",
+        "en":  "Mods (coming soon) and themes"
+    },
+    {
+        "id":  "59effb26",
+        "tr":  "File organizer",
+        "en":  "File organizer"
+    },
+    {
+        "id":  "9ffa104d",
+        "tr":  "Tidying folders with rules",
+        "en":  "Tidying folders with rules"
+    },
+    {
+        "id":  "8f517045",
+        "tr":  "Performance",
+        "en":  "Performance"
+    },
+    {
+        "id":  "e07dfa7a",
+        "tr":  "Rendering method, performance info",
+        "en":  "Rendering method, performance info"
+    },
+    {
+        "id":  "b5e08c05",
+        "tr":  "Administrator rights",
+        "en":  "Administrator rights"
+    },
+    {
+        "id":  "4d2be307",
+        "tr":  "Features that need administrator rights",
+        "en":  "Features that need administrator rights"
+    },
+    {
+        "id":  "34a3d9ed",
+        "tr":  "Developer",
+        "en":  "Developer"
+    },
+    {
+        "id":  "b9db79be",
+        "tr":  "Editor, Git status",
+        "en":  "Editor, Git status"
+    },
+    {
+        "id":  "e9a81397",
+        "tr":  "Diagnostics",
+        "en":  "Diagnostics"
+    },
+    {
+        "id":  "ac02ba83",
+        "tr":  "Log file, cache, scripts",
+        "en":  "Log file, cache, scripts"
+    },
+    {
+        "id":  "af21bd04",
+        "tr":  "Speed test",
+        "en":  "Speed test"
+    },
+    {
+        "id":  "d61cb74b",
+        "tr":  "Measuring CosmicFiles\u0027 speed on this PC",
+        "en":  "Measuring CosmicFiles\u0027 speed on this PC"
+    },
+    {
+        "id":  "7f541d07",
+        "tr":  "Version, updates, licences",
+        "en":  "Version, updates, licences"
     }
 ]

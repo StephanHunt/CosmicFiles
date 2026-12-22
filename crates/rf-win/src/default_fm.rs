@@ -335,10 +335,47 @@ pub fn should_forward_to_explorer(arg: &str) -> bool {
 /// were handed back as `explorer.exe ::{CLSID}`; with Explorer as the shell that comes back through `Folder\shell\open`, which
 /// is ours, and the loop guard then dropped it. Measured here: three opens of Control Panel through this verb, three windows, and
 /// CosmicFiles never called.
+fn explorer_place_uri(arg: &str) -> String {
+    let clean = arg.trim().trim_matches('"');
+    if clean.starts_with("::") {
+        format!("shell:{clean}")
+    } else {
+        clean.to_string()
+    }
+}
+
 pub fn open_place_in_explorer(arg: &str) -> bool {
-    use windows::Win32::UI::Shell::{SEE_MASK_FLAG_NO_UI, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW};
+    use windows::Win32::System::Com::CoTaskMemFree;
+    use windows::Win32::UI::Shell::{SEE_MASK_FLAG_NO_UI, SEE_MASK_IDLIST, SEE_MASK_NOASYNC, SHELLEXECUTEINFOW, ShellExecuteExW};
     use windows::core::{PCWSTR, w};
-    let file = crate::wide::wide(arg.trim().trim_matches('"'));
+    let clean = arg.trim().trim_matches('"');
+    if clean.is_empty() {
+        return false;
+    }
+    let uri = explorer_place_uri(clean);
+    crate::shell::ensure_com();
+    // Attempt 1: resolve to PIDL and invoke Explorer's `opennewwindow` verb.
+    if let Ok(pidl) = crate::shellfolder::id_list(clean).or_else(|_| crate::shellfolder::id_list(&uri)) {
+        let mut info = SHELLEXECUTEINFOW {
+            cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
+            fMask: SEE_MASK_IDLIST | SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI,
+            lpVerb: w!("opennewwindow"),
+            lpIDList: pidl as *mut _,
+            nShow: windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL.0,
+            ..Default::default()
+        };
+        // SAFETY: `pidl` is valid until freed right after the call; `info` is initialized as required.
+        let ok = unsafe {
+            let r = ShellExecuteExW(&mut info);
+            CoTaskMemFree(Some(pidl as *const _));
+            r.is_ok()
+        };
+        if ok {
+            return true;
+        }
+    }
+    // Attempt 2: `shell:` URI with Explorer's `opennewwindow` verb.
+    let file = crate::wide::wide(&uri);
     let mut info = SHELLEXECUTEINFOW {
         cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
         fMask: SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI,
@@ -347,9 +384,12 @@ pub fn open_place_in_explorer(arg: &str) -> bool {
         nShow: windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL.0,
         ..Default::default()
     };
-    crate::shell::ensure_com();
     // SAFETY: the strings outlive the call; `info` is set up as the API asks.
-    unsafe { ShellExecuteExW(&mut info) }.is_ok()
+    if unsafe { ShellExecuteExW(&mut info) }.is_ok() {
+        return true;
+    }
+    // Attempt 3: direct Explorer `/root,` fallback.
+    std::process::Command::new("explorer.exe").arg(format!("/root,{uri}")).spawn().is_ok()
 }
 
 /// Whether `arg` names a place of the shell rather than a path (`::{CLSID}...`, `shell:...`).
@@ -549,5 +589,21 @@ mod tests {
         assert!(CURRENT_USER.open(format!(r"{root}\.zip\OpenWithProgids")).and_then(|k| k.get_string(PROGID)).is_err(), "the .zip OpenWithProgids value stays");
         assert!(CURRENT_USER.open(format!(r"{software}\RegisteredApplications")).and_then(|k| k.get_string(APP_NAME)).is_err(), "the RegisteredApplications entry stays");
         let _ = CURRENT_USER.remove_tree(software);
+    }
+
+    #[test]
+    fn explorer_place_uri_prefixes_bare_clsid_namespaces() {
+        assert_eq!(explorer_place_uri("::{4234D49B-0245-4DF3-B780-3893943456E1}"), "shell:::{4234D49B-0245-4DF3-B780-3893943456E1}");
+        assert_eq!(explorer_place_uri("  \"::{4234D49B-0245-4DF3-B780-3893943456E1}\"  "), "shell:::{4234D49B-0245-4DF3-B780-3893943456E1}");
+        assert_eq!(explorer_place_uri("shell:AppsFolder"), "shell:AppsFolder");
+        assert_eq!(explorer_place_uri("shell:::{26EE0668-A00A-44D7-9371-BEB064C98683}"), "shell:::{26EE0668-A00A-44D7-9371-BEB064C98683}");
+    }
+
+    #[test]
+    fn appsfolder_clsid_resolves_to_a_pidl() {
+        let uri = explorer_place_uri("::{4234D49B-0245-4DF3-B780-3893943456E1}");
+        let pidl = crate::shellfolder::id_list(&uri).expect("AppsFolder PIDL");
+        assert!(!pidl.is_null());
+        unsafe { windows::Win32::System::Com::CoTaskMemFree(Some(pidl as *const _)) };
     }
 }
