@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-1A85FF?style=flat-square&labelColor=16181D)
 ![Rust](https://img.shields.io/badge/Rust-Edition%202024-2A2D34?style=flat-square&labelColor=16181D)
 ![UI](https://img.shields.io/badge/UI-GPUI%20Native-1A85FF?style=flat-square&labelColor=16181D)
-![Version](https://img.shields.io/badge/Version-2.0.0-2A2D34?style=flat-square&labelColor=16181D)
+![Version](https://img.shields.io/badge/Version-2.0.1-2A2D34?style=flat-square&labelColor=16181D)
 ![License](https://img.shields.io/badge/License-MIT-1A85FF?style=flat-square&labelColor=16181D)
 
 <p>
@@ -131,7 +131,7 @@ Compiled outputs are emitted to `target\release\`.
 
 ### Official Windows Installer (Recommended)
 
-Run `CosmicFiles-Setup-2.0.0-x64.exe` to launch the setup wizard:
+Run `CosmicFiles-Setup-2.0.1-x64.exe` to launch the setup wizard:
 
 - Choose **Install for all users** (`Program Files`) or **Install for me only** (`%LOCALAPPDATA%\Programs`).
 - Creates a Start Menu shortcut (and optional Desktop shortcut) and registers **App Paths** so `CosmicFiles.exe` can be launched from Run / terminal.
@@ -143,7 +143,7 @@ To build the installer from source (requires [Inno Setup 6](https://jrsoftware.o
 .\scripts\build-installer.ps1
 ```
 
-The compiled installer is written to `dist\CosmicFiles-Setup-2.0.0-x64.exe`. Pass `-NoBuild` to reuse existing binaries in `target\release\`.
+The compiled installer is written to `dist\CosmicFiles-Setup-2.0.1-x64.exe`. Pass `-NoBuild` to reuse existing binaries in `target\release\`.
 
 ### Manual / Portable
 

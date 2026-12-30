@@ -3,7 +3,7 @@
 
 #define MyAppName "CosmicFiles"
 #ifndef MyAppVersion
-  #define MyAppVersion "2.0.0"
+  #define MyAppVersion "2.0.1"
 #endif
 #define MyAppPublisher "CosmicFiles"
 #define MyAppURL "https://github.com/StephanHunt/CosmicFiles"

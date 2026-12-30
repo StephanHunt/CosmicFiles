@@ -3637,7 +3637,7 @@ checksum = "99b18b06f5026b3d312488eacfdddbe78f82b4bf32bb2d2bc3186e31e552b797"
 
 [[package]]
 name = "gpustress"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "windows 0.62.2",
 ]
@@ -7217,7 +7217,7 @@ dependencies = [
 
 [[package]]
 name = "rf-app"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -7262,7 +7262,7 @@ dependencies = [
 
 [[package]]
 name = "rf-archive"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "bzip2",
@@ -7286,7 +7286,7 @@ dependencies = [
 
 [[package]]
 name = "rf-convert"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "calamine",
@@ -7312,7 +7312,7 @@ dependencies = [
 
 [[package]]
 name = "rf-core"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "chardetng",
@@ -7330,7 +7330,7 @@ dependencies = [
 
 [[package]]
 name = "rf-dialog"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "embed-resource",
  "serde",
@@ -7341,7 +7341,7 @@ dependencies = [
 
 [[package]]
 name = "rf-elevate"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "embed-resource",
  "rayon",
@@ -7350,7 +7350,7 @@ dependencies = [
 
 [[package]]
 name = "rf-jxl"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "image",
  "jxl-image-rs-integration",
@@ -7360,7 +7360,7 @@ dependencies = [
 
 [[package]]
 name = "rf-launcher"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "embed-resource",
  "windows 0.62.2",
@@ -7368,7 +7368,7 @@ dependencies = [
 
 [[package]]
 name = "rf-linux"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -7387,7 +7387,7 @@ dependencies = [
 
 [[package]]
 name = "rf-player"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "fast_image_resize",
@@ -7404,7 +7404,7 @@ dependencies = [
 
 [[package]]
 name = "rf-win"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -7756,7 +7756,7 @@ dependencies = [
 
 [[package]]
 name = "rustdecoder"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "crc32fast",
  "flate2",
