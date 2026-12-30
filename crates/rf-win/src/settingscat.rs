@@ -436,6 +436,7 @@ pub fn open(launch: &Launch) -> anyhow::Result<()> {
     match launch {
         Launch::Page(page) => crate::activate::packaged(SETTINGS_APP, &format!("page={page}")),
         Launch::Control(link) => {
+            crate::explorer_catch::quiet_for(std::time::Duration::from_secs(5));
             let (name, page) = split_control(link);
             exec("control.exe", &match page {
                 Some(p) => format!("/name {name} /page {p}"),
@@ -447,7 +448,10 @@ pub fn open(launch: &Launch) -> anyhow::Result<()> {
             let (program, args) = split_command(&line);
             exec(&program, &args)
         }
-        Launch::Shell(what) => crate::shell::open(Path::new(what)),
+        Launch::Shell(what) => {
+            crate::explorer_catch::quiet_for(std::time::Duration::from_secs(5));
+            crate::shell::open(Path::new(what))
+        }
     }
 }
 

@@ -313,8 +313,8 @@ const APPLETS: &[&str] = &[
 
 /// True when `parsing` is (inside) one of the applet namespaces.
 pub fn is_applet(parsing: &str) -> bool {
-    let p = parsing.to_ascii_lowercase();
-    APPLETS.iter().any(|g| p.contains(g))
+    let p = parsing.trim().trim_matches('"').to_ascii_lowercase();
+    matches!(p.as_str(), "shell:controlpanelfolder" | "shell:appsfolder") || APPLETS.iter().any(|g| p.contains(g))
 }
 
 /// Resolves a `::{GUID}` / `shell:` / parsing-name argument to a shell folder that CosmicFiles
@@ -322,12 +322,15 @@ pub fn is_applet(parsing: &str) -> bool {
 /// open. Folders on the file system come back with their `fs_path` (the caller opens those as
 /// ordinary folders). `None` = leave it to Explorer.
 pub fn browsable(s: &str) -> Option<Place> {
+    if is_applet(s) {
+        return None;
+    }
     let item = bind(s).ok()?;
     if !attrs(&item, SFGAO_FOLDER).contains(SFGAO_FOLDER) {
         return None;
     }
     let place = place_of(&item)?;
-    if is_applet(&place.parsing) || is_applet(s) {
+    if is_applet(&place.parsing) {
         return None;
     }
     // the enumerator has to open (a namespace extension that cannot is no folder to us)
@@ -477,6 +480,8 @@ mod tests {
     fn applets_are_left_to_explorer() {
         assert!(is_applet("::{26EE0668-A00A-44D7-9371-BEB064C98683}"));
         assert!(is_applet("::{26EE0668-A00A-44D7-9371-BEB064C98683}\\0\\::{21EC2020-3AEA-1069-A2DD-08002B30309D}"));
+        assert!(is_applet("shell:ControlPanelFolder"));
+        assert!(is_applet("shell:AppsFolder"));
         assert!(!is_applet(LIBRARIES));
         assert!(browsable("::{26EE0668-A00A-44D7-9371-BEB064C98683}").is_none());
         assert!(browsable("shell:ControlPanelFolder").is_none());

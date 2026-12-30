@@ -1006,7 +1006,7 @@ pub fn main() {
         // a namespace folder we can list ourselves (a phone, Network, a library…) opens here;
         // Control Panel and other applets (and anything that does not enumerate) stay with Explorer.
         // Bounded like the folder check: a device that hangs must not keep the window away.
-        let shell_place = if shell_namespace { shell_place_bounded(&arg, std::time::Duration::from_secs(3)) } else { None };
+        let shell_place = if shell_namespace && !rf_win::shellfolder::is_applet(&arg) { shell_place_bounded(&arg, std::time::Duration::from_secs(3)) } else { None };
         if let Some(place) = shell_place {
             start = Some(Location::Shell { parsing: place.parsing, name: place.name });
         } else {

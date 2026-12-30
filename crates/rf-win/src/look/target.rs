@@ -140,16 +140,26 @@ pub enum ExplorerPlace {
 /// once when it is the latter, not after the whole wait).
 pub fn explorer_place_now(hwnd: isize) -> ExplorerPlace {
     use windows::Win32::UI::Shell::{IFolderView, IPersistFolder2, SHGetNameFromIDList};
-    let read = || -> Option<(windows::Win32::UI::Shell::IShellView, *mut windows::Win32::UI::Shell::Common::ITEMIDLIST)> {
-        let windows: IShellWindows = unsafe { CoCreateInstance(&ShellWindows, None, CLSCTX_ALL) }.ok()?;
-        let browser = explorer_browser(&windows, HWND(hwnd as *mut _))?;
-        let view = unsafe { browser.QueryActiveShellView() }.ok()?;
-        let fv: IFolderView = view.cast().ok()?;
-        let pf: IPersistFolder2 = unsafe { fv.GetFolder() }.ok()?;
-        let pidl = unsafe { pf.GetCurFolder() }.ok()?;
-        Some((view, pidl))
+    let Ok(windows) = (unsafe { CoCreateInstance::<_, IShellWindows>(&ShellWindows, None, CLSCTX_ALL) }) else {
+        return ExplorerPlace::NotReady;
     };
-    let Some((view, pidl)) = read() else { return ExplorerPlace::NotReady };
+    let Some(browser) = explorer_browser(&windows, HWND(hwnd as *mut _)) else {
+        return ExplorerPlace::NotReady;
+    };
+    let Ok(view) = (unsafe { browser.QueryActiveShellView() }) else {
+        return ExplorerPlace::NotReady;
+    };
+    // An active shell view that does not expose IFolderView / IPersistFolder2 (e.g. Control Panel DUI applets)
+    // is not a file-system folder.
+    let Ok(fv) = view.cast::<IFolderView>() else {
+        return ExplorerPlace::Elsewhere;
+    };
+    let Ok(pf) = (unsafe { fv.GetFolder::<IPersistFolder2>() }) else {
+        return ExplorerPlace::Elsewhere;
+    };
+    let Ok(pidl) = (unsafe { pf.GetCurFolder() }) else {
+        return ExplorerPlace::NotReady;
+    };
     let name = unsafe { SHGetNameFromIDList(pidl, SIGDN_FILESYSPATH) };
     unsafe { CoTaskMemFree(Some(pidl as *const _)) };
     let Ok(name) = name else { return ExplorerPlace::Elsewhere };

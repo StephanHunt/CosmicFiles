@@ -17,11 +17,11 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
-use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
+use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoTaskMemFree};
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook};
 use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, EVENT_OBJECT_SHOW, GA_ROOT, GetAncestor, GetMessageW, KillTimer, MSG, OBJID_WINDOW, PostMessageW, SW_HIDE, SW_SHOW, SetTimer, ShowWindow,
-    TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_CLOSE, WM_TIMER,
+    DispatchMessageW, EVENT_OBJECT_SHOW, GA_ROOT, GetAncestor, GetMessageW, IsWindow, KillTimer, MSG, OBJID_WINDOW, PostMessageW, SW_HIDE, SW_SHOW, SetTimer,
+    ShowWindow, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_CLOSE, WM_TIMER,
 };
 
 /// Where an Explorer window was: its folder, and the item selected in it.
@@ -46,10 +46,62 @@ fn now_ms() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
 
+fn quiet_file() -> PathBuf {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    crate::single_instance::names_for(&crate::single_instance::instance_name()).0.hash(&mut h);
+    std::env::temp_dir().join(format!("cosmicfiles-explorer-quiet-{:016x}.txt", h.finish()))
+}
+
+fn read_quiet_in(path: &std::path::Path) -> u64 {
+    std::fs::read_to_string(path).ok().and_then(|s| s.trim().parse::<u64>().ok()).unwrap_or(0)
+}
+
+fn note_quiet_in(path: &std::path::Path, deadline: u64) {
+    let next = read_quiet_in(path).max(deadline);
+    let _ = std::fs::write(path, next.to_string());
+}
+
+fn is_quiet(now: u64) -> bool {
+    if now < QUIET_UNTIL.load(Ordering::Relaxed) {
+        return true;
+    }
+    let shared = read_quiet_in(&quiet_file());
+    if now < shared {
+        QUIET_UNTIL.fetch_max(shared, Ordering::Relaxed);
+        return true;
+    }
+    false
+}
+
 /// Leaves the Explorer windows that appear in the next `d` alone: CosmicFiles is opening Explorer itself (a place it hands back,
 /// "Open in File Explorer").
 pub fn quiet_for(d: Duration) {
-    QUIET_UNTIL.store(now_ms() + d.as_millis() as u64, Ordering::Relaxed);
+    let deadline = now_ms().saturating_add(d.as_millis() as u64);
+    QUIET_UNTIL.fetch_max(deadline, Ordering::Relaxed);
+    note_quiet_in(&quiet_file(), deadline);
+}
+
+fn is_non_explorer_aumid(id: Option<&str>) -> bool {
+    id.map(str::trim).filter(|s| !s.is_empty()).is_some_and(|s| !s.eq_ignore_ascii_case("Microsoft.Windows.Explorer"))
+}
+
+fn window_app_id(h: HWND) -> Option<String> {
+    use windows::Win32::Storage::EnhancedStorage::PKEY_AppUserModel_ID;
+    use windows::Win32::System::Com::StructuredStorage::PropVariantToStringAlloc;
+    use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, SHGetPropertyStoreForWindow};
+    unsafe {
+        let store = SHGetPropertyStoreForWindow::<IPropertyStore>(h).ok()?;
+        let v = store.GetValue(&PKEY_AppUserModel_ID).ok()?;
+        let p = PropVariantToStringAlloc(&v).ok()?;
+        let s = p.to_string().ok();
+        CoTaskMemFree(Some(p.0 as *const _));
+        s.filter(|s| !s.is_empty())
+    }
+}
+
+fn is_non_explorer_app(h: HWND) -> bool {
+    is_non_explorer_aumid(window_app_id(h).as_deref())
 }
 
 /// Switches the taking over on or off. The first switch on starts the watching thread; `found` is called (on that thread) for
@@ -86,7 +138,13 @@ unsafe extern "system" fn on_show(_: HWINEVENTHOOK, _: u32, hwnd: HWND, id_objec
     if !SEEN.with(|s| s.borrow_mut().insert(key)) {
         return;
     }
-    if now_ms() < QUIET_UNTIL.load(Ordering::Relaxed) {
+    if is_quiet(now_ms()) {
+        return;
+    }
+    if is_non_explorer_app(hwnd) {
+        return;
+    }
+    if matches!(crate::look::target::explorer_place_now(key), crate::look::target::ExplorerPlace::Elsewhere) {
         return;
     }
     // Hidden at once, while it is read (issue 781: it was seen for about 750 ms before it closed; hidden here, about 18 ms). The
@@ -113,8 +171,8 @@ fn run() {
         log::warn!("explorer catch: the window hook could not be set");
         return;
     }
-    // a look at the waiting windows five times a second
-    let timer = unsafe { SetTimer(None, 0, 200, None) };
+    // a look at the waiting windows twenty times a second so non-folder windows come back immediately
+    let timer = unsafe { SetTimer(None, 0, 50, None) };
     let mut msg = MSG::default();
     while unsafe { GetMessageW(&mut msg, None, 0, 0) }.as_bool() {
         if msg.message == WM_TIMER {
@@ -130,7 +188,10 @@ fn run() {
 }
 
 fn look_at_waiting() {
-    let due: Vec<(isize, Instant)> = WAITING.with(|w| w.borrow().iter().copied().filter(|(_, t)| t.elapsed() >= SETTLE).collect());
+    if WAITING.with(|w| w.borrow().is_empty()) {
+        return;
+    }
+    let due: Vec<(isize, Instant)> = WAITING.with(|w| w.borrow().clone());
     for (key, first) in due {
         if !ON.load(Ordering::Relaxed) {
             // switched off meanwhile: every window still waiting is shown again
@@ -141,29 +202,40 @@ fn look_at_waiting() {
         }
         let hwnd = HWND(key as *mut _);
         use crate::look::target::ExplorerPlace;
-        let done = match crate::look::target::explorer_place_now(key) {
-            ExplorerPlace::Folder(c) => {
-                let _ = unsafe { PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)) };
-                log::info!("explorer catch: took over {:?}", c.folder);
-                if let Ok(h) = HANDLER.lock()
-                    && let Some(f) = h.as_ref()
-                {
-                    f(c);
+        let done = if !unsafe { IsWindow(Some(hwnd)) }.as_bool() {
+            true
+        } else if is_non_explorer_app(hwnd) {
+            give_back(key);
+            true
+        } else {
+            match crate::look::target::explorer_place_now(key) {
+                ExplorerPlace::Folder(c) => {
+                    if c.selected.is_some() || first.elapsed() >= SETTLE {
+                        let _ = unsafe { PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)) };
+                        log::info!("explorer catch: took over {:?}", c.folder);
+                        if let Ok(h) = HANDLER.lock()
+                            && let Some(f) = h.as_ref()
+                        {
+                            f(c);
+                        }
+                        true
+                    } else {
+                        false
+                    }
                 }
-                true
-            }
-            // no file-system folder (This PC, Control Panel): left alone, and seen again at once
-            ExplorerPlace::Elsewhere => {
-                give_back(key);
-                true
-            }
-            // not ready yet: tried again for a while, then left alone (and shown)
-            ExplorerPlace::NotReady => {
-                let over = first.elapsed() >= GIVE_UP;
-                if over {
+                // no file-system folder (This PC, Control Panel): left alone, and seen again at once
+                ExplorerPlace::Elsewhere => {
                     give_back(key);
+                    true
                 }
-                over
+                // not ready yet: tried again for a while, then left alone (and shown)
+                ExplorerPlace::NotReady => {
+                    let over = first.elapsed() >= GIVE_UP;
+                    if over {
+                        give_back(key);
+                    }
+                    over
+                }
             }
         };
         if done {
@@ -195,5 +267,30 @@ mod tests {
         assert_eq!(args_for(&c(r"C:\Downloads", None)), vec![std::ffi::OsString::from(r"C:\Downloads")]);
         // (a selection outside the folder, as a search's would be: the folder)
         assert_eq!(args_for(&c(r"C:\Downloads", Some(r"D:\x\a.zip"))), vec![std::ffi::OsString::from(r"C:\Downloads")]);
+    }
+
+    #[test]
+    fn non_explorer_aumid_identifies_control_panel_only() {
+        assert!(!is_non_explorer_aumid(None));
+        assert!(!is_non_explorer_aumid(Some("")));
+        assert!(!is_non_explorer_aumid(Some("   ")));
+        assert!(!is_non_explorer_aumid(Some("Microsoft.Windows.Explorer")));
+        assert!(!is_non_explorer_aumid(Some("microsoft.windows.explorer")));
+        assert!(is_non_explorer_aumid(Some("Microsoft.Windows.ControlPanel")));
+        assert!(is_non_explorer_aumid(Some("Microsoft.Windows.SomeOtherApplet")));
+    }
+
+    #[test]
+    fn quiet_file_persists_and_never_shortens_deadline() {
+        let p = std::env::temp_dir().join(format!("rf-quiet-test-{}.txt", std::process::id()));
+        let _ = std::fs::remove_file(&p);
+        assert_eq!(read_quiet_in(&p), 0);
+        note_quiet_in(&p, 5_000);
+        assert_eq!(read_quiet_in(&p), 5_000);
+        note_quiet_in(&p, 3_000);
+        assert_eq!(read_quiet_in(&p), 5_000);
+        note_quiet_in(&p, 9_000);
+        assert_eq!(read_quiet_in(&p), 9_000);
+        let _ = std::fs::remove_file(&p);
     }
 }

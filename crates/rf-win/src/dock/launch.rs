@@ -13,7 +13,12 @@ use super::model::{ClickAction, IconSource, Launch};
 pub fn start(launch: &Launch) -> anyhow::Result<()> {
     match launch {
         Launch::Link(p) => open_with_shell(p.as_os_str(), "", None),
-        Launch::Exe { path, args } => open_with_shell(path.as_os_str(), args, path.parent()),
+        Launch::Exe { path, args } => {
+            if crate::default_fm::is_shell_place(args) || path.file_name().is_some_and(|n| n.eq_ignore_ascii_case("control.exe")) {
+                crate::explorer_catch::quiet_for(std::time::Duration::from_secs(5));
+            }
+            open_with_shell(path.as_os_str(), args, path.parent())
+        }
         Launch::Packaged(id) => start_packaged(id),
     }
 }

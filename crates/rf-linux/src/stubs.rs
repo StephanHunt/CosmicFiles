@@ -1125,6 +1125,7 @@ pub mod shellfolder {
         pub created_ms: Option<i64>,
     }
     pub fn is_namespace_name(_s: &str) -> bool { false }
+    pub fn is_applet(_s: &str) -> bool { false }
     pub fn browsable(_s: &str) -> Option<Place> { None }
     pub fn display_name(_parsing: &str) -> Option<String> { None }
     pub fn parent(_parsing: &str) -> Option<Place> { None }
