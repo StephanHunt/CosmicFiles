@@ -129,6 +129,24 @@ Compiled outputs are emitted to `target\release\`.
 
 ## Installation
 
+### Official Windows Installer (Recommended)
+
+Run `CosmicFiles-Setup-2.0.0-x64.exe` to launch the setup wizard:
+
+- Choose **Install for all users** (`Program Files`) or **Install for me only** (`%LOCALAPPDATA%\Programs`).
+- Creates a Start Menu shortcut (and optional Desktop shortcut) and registers **App Paths** so `CosmicFiles.exe` can be launched from Run / terminal.
+- Uninstall cleanly from **Windows Control Panel → Programs and Features** or **Settings → Apps → Installed apps** (automatically reverts shell, Open/Save dialog, and startup registrations, and asks whether to remove saved settings and cache).
+
+To build the installer from source (requires [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
+
+```powershell
+.\scripts\build-installer.ps1
+```
+
+The compiled installer is written to `dist\CosmicFiles-Setup-2.0.0-x64.exe`. Pass `-NoBuild` to reuse existing binaries in `target\release\`.
+
+### Manual / Portable
+
 1. Copy all 5 files from `target\release\` (`CosmicFiles.exe`, `directlook.exe`, `cosmicfiles_dialog.dll`, `cosmicfiles-elevated.exe`, `cosmicfiles-launcher.exe`) into a permanent folder such as `%LOCALAPPDATA%\CosmicFiles`.
 2. Launch `CosmicFiles.exe`.
 3. Open **Settings** inside **CosmicFiles** to toggle **Set as default file manager**, **Open/Save dialogs**, and **Start with Windows** as desired.

@@ -885,6 +885,15 @@ pub fn main() {
         let rest: Vec<String> = std::env::args().skip(2).collect();
         std::process::exit(convert_table::run(&rest));
     }
+    // Installer / uninstaller lifecycle hooks (Inno Setup)
+    if std::env::args().nth(1).as_deref() == Some(installer::AFTER_INSTALL_ARG) {
+        installer::run_after_install();
+        std::process::exit(0);
+    }
+    if std::env::args().nth(1).as_deref() == Some(installer::BEFORE_UNINSTALL_ARG) {
+        installer::run_before_uninstall();
+        std::process::exit(0);
+    }
     // Velopack (installer / updater): first, it may run an install hook and exit
     installer::startup();
     // the id Velopack gives the Start menu / taskbar shortcuts: a pin survives updates

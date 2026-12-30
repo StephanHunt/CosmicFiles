@@ -68,6 +68,22 @@ pub fn startup() {
         .run();
 }
 
+pub const AFTER_INSTALL_ARG: &str = "--after-install";
+pub const BEFORE_UNINSTALL_ARG: &str = "--before-uninstall";
+
+/// Called by the Windows installer after install or upgrade so any already-enabled
+/// integrations (default file manager, Open/Save dialogs, startup entries, app icon)
+/// follow the new executable path.
+pub fn run_after_install() {
+    after_install_or_update();
+}
+
+/// Called by the Windows uninstaller before removing files so all Windows shell,
+/// COM dialog, and startup registrations are cleanly reverted and DirectLook exits.
+pub fn run_before_uninstall() {
+    before_uninstall();
+}
+
 /// Registrations that are on follow this install: the default file manager, DirectLook's start
 /// with Windows, and the Open/Save dialog DLL (a per-build copy).
 fn after_install_or_update() {
