@@ -90,7 +90,7 @@ impl Drop for PickSession {
 /// Anything else is not opened (a private security report: `--pick \\host\share\x` opened a file on another PC, sending it this user's
 /// credentials, and any local path could be opened).
 fn is_pick_pipe(pipe: &str) -> bool {
-    const PREFIX: &str = r"\\.\pipe\files-pick-";
+    const PREFIX: &str = cosmicfiles_dialog::proto::PICK_PIPE_PREFIX;
     pipe.len() > PREFIX.len()
         && pipe.len() < 200
         && pipe[..PREFIX.len()].eq_ignore_ascii_case(PREFIX)
@@ -321,10 +321,11 @@ fn uia_place(s: &PickSession, part: rf_win::picker_uia::PickerPart) -> impl Into
 mod size_tests {
     #[test]
     fn only_a_dialogs_pipe_is_opened() {
-        assert!(super::is_pick_pipe(r"\\.\pipe\files-pick-1234-0-0123456789abcdef0123456789abcdef"));
+        assert!(super::is_pick_pipe(r"\\.\pipe\cosmicfiles-pick-1234-0-0123456789abcdef0123456789abcdef"));
         assert!(!super::is_pick_pipe(r"\\host\share\x"));
         assert!(!super::is_pick_pipe(r"C:\Users\me\secret.txt"));
-        assert!(!super::is_pick_pipe(r"\\.\pipe\files-pick-..\x"));
+        assert!(!super::is_pick_pipe(r"\\.\pipe\cosmicfiles-pick-..\x"));
+        assert!(!super::is_pick_pipe(r"\\.\pipe\files-pick-1234-0-0123456789abcdef0123456789abcdef"));
         assert!(!super::is_pick_pipe(r"\\.\pipe\other"));
     }
 

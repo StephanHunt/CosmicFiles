@@ -5,6 +5,9 @@ use std::io::{Read, Write};
 
 use serde::{Deserialize, Serialize};
 
+/// Named pipe prefix shared by `cosmicfiles_dialog.dll` (server) and `CosmicFiles.exe` (client).
+pub const PICK_PIPE_PREFIX: &str = r"\\.\pipe\cosmicfiles-pick-";
+
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Mode {
     #[default]
